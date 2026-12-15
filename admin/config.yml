@@ -1,0 +1,40 @@
+backend:
+  name: github
+  repo: petelarper/portfolio
+  branch: main
+  auth_methods: [token]
+media_folder: images/uploads
+public_folder: images/uploads
+collections:
+  - name: portfolio
+    label: Photo portfolio
+    files:
+      - name: photos
+        label: Photo collection
+        file: content/photos.json
+        format: json
+        fields:
+          - name: photos
+            label: Photos
+            widget: list
+            summary: '{{fields.title}} · {{fields.year}}'
+            fields:
+              - name: image
+                label: Image
+                widget: image
+              - name: title
+                label: Title
+                widget: string
+                required: false
+              - name: year
+                label: Year
+                widget: string
+                required: false
+              - name: alt
+                label: Image description
+                widget: string
+                hint: A short description for visitors using screen readers.
+              - name: caption
+                label: Caption
+                widget: string
+                required: false
