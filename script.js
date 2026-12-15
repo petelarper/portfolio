@@ -3,6 +3,15 @@ const count = document.querySelector('#photo-count');
 const viewer = document.querySelector('.viewer');
 const viewerImage = viewer.querySelector('img');
 const viewerCaption = viewer.querySelector('p');
+const scriptUrl = document.querySelector('script[src$="script.js"]').src;
+const siteRoot = new URL('./', scriptUrl);
+
+function resolvePhotoPath(path) {
+  if (/^(https?:|data:|blob:)/i.test(path)) return path;
+  // Gallery entries created by the CMS start with /, but GitHub project pages
+  // live under /portfolio/. Resolve them from the site root instead of domain root.
+  return new URL(String(path).replace(/^\/+/, ''), siteRoot).href;
+}
 
 function showPhoto(photo) {
   const figure = document.createElement('figure');
@@ -12,12 +21,18 @@ function showPhoto(photo) {
   button.type = 'button';
   button.setAttribute('aria-label', `View ${photo.title || 'photo'}`);
   const image = document.createElement('img');
-  image.src = photo.image;
+  image.src = resolvePhotoPath(photo.image);
   image.alt = photo.alt || photo.title || 'Portfolio photograph';
   image.loading = 'lazy';
+  image.addEventListener('error', () => {
+    button.replaceChildren(Object.assign(document.createElement('span'), {
+      className: 'image-missing',
+      textContent: 'Photo unavailable',
+    }));
+  }, { once: true });
   button.append(image);
   button.addEventListener('click', () => {
-    viewerImage.src = photo.image;
+    viewerImage.src = resolvePhotoPath(photo.image);
     viewerImage.alt = image.alt;
     viewerCaption.textContent = [photo.title, photo.year, photo.caption].filter(Boolean).join(' · ');
     viewer.showModal();
@@ -42,7 +57,7 @@ fetch('content/photos.json')
     return response.json();
   })
   .then(({ photos = [] }) => {
-    count.textContent = String(photos.length).padStart(2, '0');
+    count.textContent = `${photos.length} ${photos.length === 1 ? 'photo' : 'photos'}`;
     if (!photos.length) {
       const message = document.createElement('p');
       message.className = 'empty';
