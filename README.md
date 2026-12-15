@@ -1,18 +1,20 @@
-# Grayson Lindsey — Digital Art Portfolio
+# Grayson Lindsey — Visual Portfolio
 
-A responsive, static portfolio site made with HTML, CSS, and vanilla JavaScript. It can be hosted directly with GitHub Pages.
+A minimalist, photo-focused portfolio for Grayson Lindsey in Charlottesville, Virginia. Built as a static site for GitHub Pages, with Sveltia CMS for editing the photo gallery.
 
-## Make it yours
+## Add or remove photos
 
-- Replace “Alex Morgan” and the sample bio, location, email, and social links in `index.html`.
-- Replace the Unsplash image URLs and artwork descriptions with your own art. Keep image files in the repo (for example, `images/work-01.jpg`) and point the `src` and `data-image` attributes to those files.
-- Adjust colors, type, and spacing in `style.css`.
+1. Visit `/admin/` on the published site.
+2. Choose **Sign in with Token** and create a GitHub token with the permissions the login prompt requests. The token is stored in that browser’s local storage; only sign in on a device you trust, and sign out when you are done.
+3. Open **Photo portfolio → Photo collection**. Add photos, upload image files, reorder entries, or remove entries from the list. Add alt text so screen reader users know what each image shows.
+4. Save and publish. The CMS commits the updates to this repository; GitHub Pages republishes the site automatically.
 
-## Publish with GitHub Pages
+Removing an entry takes its photo off the public gallery. The uploaded image file remains in the repository until it is deleted separately from the `images/uploads/` folder.
 
-1. Create a GitHub repository and push these files to its default branch.
-2. In the repository, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select the default branch and `/ (root)`, then save.
-4. GitHub will show the published site URL in the Pages settings after deployment.
+The admin page itself is a public URL. GitHub token authentication restricts editing to someone with write access to this repository. Do not add tokens to the repository or share them.
 
-No build command or dependencies are needed. Google Fonts and the sample portfolio images load from external services; use local image files if you want the artwork assets served from your repository.
+## Personalize
+
+Update the short bio and contact details in `index.html`. The photo gallery is stored in `content/photos.json`; uploaded images go in `images/uploads/`.
+
+Sveltia CMS uses the GitHub backend and this repository’s `main` branch. Its GitHub backend requires repository write access. See the [Sveltia CMS GitHub backend guide](https://sveltiacms.app/docs/backends/github).
