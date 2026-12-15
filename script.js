@@ -1,8 +1,6 @@
 const gallery = document.querySelector('#gallery');
-const count = document.querySelector('#photo-count');
 const viewer = document.querySelector('.viewer');
 const viewerImage = viewer.querySelector('img');
-const viewerCaption = viewer.querySelector('p');
 const scriptUrl = document.querySelector('script[src$="script.js"]').src;
 const siteRoot = new URL('./', scriptUrl);
 
@@ -34,20 +32,9 @@ function showPhoto(photo) {
   button.addEventListener('click', () => {
     viewerImage.src = resolvePhotoPath(photo.image);
     viewerImage.alt = image.alt;
-    viewerCaption.textContent = [photo.title, photo.year, photo.caption].filter(Boolean).join(' · ');
     viewer.showModal();
   });
   figure.append(button);
-  if (photo.title || photo.year) {
-    const caption = document.createElement('figcaption');
-    caption.className = 'photo-caption';
-    const title = document.createElement('strong');
-    title.textContent = photo.title || '';
-    const year = document.createElement('span');
-    year.textContent = photo.year || '';
-    caption.append(title, year);
-    figure.append(caption);
-  }
   return figure;
 }
 
@@ -57,21 +44,19 @@ fetch('content/photos.json')
     return response.json();
   })
   .then(({ photos = [] }) => {
-    count.textContent = `${photos.length} ${photos.length === 1 ? 'photo' : 'photos'}`;
     if (!photos.length) {
       const message = document.createElement('p');
       message.className = 'empty';
-      message.textContent = 'The collection is taking shape. Check back soon.';
+      message.textContent = 'No photos yet.';
       gallery.replaceChildren(message);
       return;
     }
     gallery.replaceChildren(...photos.map(showPhoto));
   })
   .catch(() => {
-    count.textContent = '—';
     const message = document.createElement('p');
     message.className = 'empty';
-    message.textContent = 'The photo collection could not load just now.';
+    message.textContent = 'Photos are unavailable.';
     gallery.replaceChildren(message);
   });
 
