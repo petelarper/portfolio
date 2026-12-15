@@ -15,6 +15,6 @@ The admin page itself is a public URL. GitHub token authentication restricts edi
 
 ## Personalize
 
-Update the short bio and contact details in `index.html`. The photo gallery is stored in `content/photos.json`; uploaded images go in `images/uploads/`.
+Update the short bio and contact details in `index.html`. The photo gallery is stored in `content/photos.json`; new admin uploads go in `images/uploads/`. Current display copies are in `images/web/`. The gallery uses each image's natural dimensions, so portrait and landscape photos retain their original proportions.
 
 Sveltia CMS uses the GitHub backend and this repository’s `main` branch. Its GitHub backend requires repository write access. See the [Sveltia CMS GitHub backend guide](https://sveltiacms.app/docs/backends/github).
