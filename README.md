@@ -1,4 +1,4 @@
-# Alex Morgan — Digital Art Portfolio
+# Grayson Lindsey — Digital Art Portfolio
 
 A responsive, static portfolio site made with HTML, CSS, and vanilla JavaScript. It can be hosted directly with GitHub Pages.
 
