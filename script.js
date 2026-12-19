@@ -17,10 +17,10 @@ function showPhoto(photo) {
   const button = document.createElement('button');
   button.className = 'photo-button';
   button.type = 'button';
-  button.setAttribute('aria-label', `View ${photo.title || 'photo'}`);
+  button.setAttribute('aria-label', `View ${photo.alt || 'photo'}`);
   const image = document.createElement('img');
   image.src = resolvePhotoPath(photo.image);
-  image.alt = photo.alt || photo.title || 'Portfolio photograph';
+  image.alt = photo.alt || 'Portfolio photograph';
   image.loading = 'lazy';
   image.addEventListener('error', () => {
     button.replaceChildren(Object.assign(document.createElement('span'), {
