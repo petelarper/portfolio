@@ -3,27 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#f6f3ed">
   <meta name="description" content="Photography by Grayson Lindsey, based in Charlottesville, Virginia.">
   <title>Grayson Lindsey — Photography</title>
+  <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#top">Grayson Lindsey</a>
-    <nav aria-label="Main navigation"><a href="#about">About</a><a href="mailto:GraysonJLindsey@icloud.com">Email</a></nav>
+    <nav aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="mailto:GraysonJLindsey@icloud.com">Email</a>
+    </nav>
   </header>
+
   <main id="top">
+    <section class="hero">
+      <h1 class="hero-title">
+        <span class="line"><span>Grayson</span></span>
+        <span class="line"><span>Lindsey</span></span>
+      </h1>
+      <p class="hero-meta">Photography <span aria-hidden="true">·</span> Charlottesville, VA</p>
+    </section>
+
     <section id="work" class="work" aria-label="Photo portfolio">
+      <div id="featured" class="featured"></div>
       <div id="gallery" class="gallery" aria-live="polite"><p class="loading">Loading photos…</p></div>
     </section>
+
     <section id="about" class="about">
-      <p>Photographer based in Charlottesville, VA.</p>
-      <a href="mailto:GraysonJLindsey@icloud.com">GraysonJLindsey@icloud.com</a>
+      <h2 class="about-label">About</h2>
+      <p class="about-text">Photographer based in Charlottesville, VA.</p>
+      <a class="about-email" href="mailto:GraysonJLindsey@icloud.com">GraysonJLindsey@icloud.com</a>
     </section>
   </main>
-  <footer><span>© <span id="year"></span> Grayson Lindsey</span></footer>
-  <dialog class="viewer" aria-label="Photo viewer"><button class="viewer-close" aria-label="Close photo">×</button><img src="" alt=""></dialog>
+
+  <footer class="site-footer">
+    <span>© <span id="year"></span> Grayson Lindsey</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <dialog class="viewer" aria-label="Photo viewer">
+    <div class="viewer-stage"><img class="viewer-image" src="" alt=""></div>
+    <p class="viewer-count" aria-live="polite"></p>
+    <button class="viewer-button viewer-prev" type="button" aria-label="Previous photo">←</button>
+    <button class="viewer-button viewer-next" type="button" aria-label="Next photo">→</button>
+    <button class="viewer-button viewer-close" type="button" aria-label="Close photo">×</button>
+  </dialog>
 </body>
 </html>
