@@ -6,7 +6,7 @@ A minimalist, photo-focused portfolio for Grayson Lindsey in Charlottesville, Vi
 
 1. Visit `/admin/` on the published site and choose **Sign In Using Access Token**. You need a GitHub token with the permissions the sign-in screen asks for. The browser remembers it, so you only do this once per device. Only sign in on a device you trust.
 2. Open **Photos**. Each photo shows a thumbnail and its description.
-3. To add a photo, click **Add Photo**, drop in an image (or click **Browse**) and type a short description. New photos go to the top of the gallery.
+3. To add a photo, click **Add Photo**, drop in an image (or click **Browse**) and type a short description. New photos go to the top of the list. The photo at the top is shown large at the head of the page.
 4. To reorder, drag a photo or use its arrows. To remove one, click its **×**.
 5. Click **Save**. The site updates within a minute or two.
 
