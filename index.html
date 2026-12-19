@@ -21,23 +21,34 @@
   </header>
 
   <main id="top">
-    <section class="hero">
-      <h1 class="hero-title">
-        <span class="line"><span>Grayson</span></span>
-        <span class="line"><span>Lindsey</span></span>
-      </h1>
-      <p class="hero-meta">Photography <span aria-hidden="true">·</span> Charlottesville, VA</p>
+    <section class="intro">
+      <div class="intro-text">
+        <h1 class="intro-title">
+          <span class="line"><span>Grayson</span></span>
+          <span class="line"><span>Lindsey</span></span>
+        </h1>
+        <p class="intro-meta">Photography <span aria-hidden="true">·</span> Charlottesville, VA</p>
+        <a class="intro-link" href="#work">See the work <span aria-hidden="true">↓</span></a>
+      </div>
+      <div id="featured" class="featured"></div>
     </section>
 
-    <section id="work" class="work" aria-label="Photo portfolio">
-      <div id="featured" class="featured"></div>
+    <section id="work" class="section">
+      <div class="section-head">
+        <h2>Work</h2>
+        <span id="photo-count"></span>
+      </div>
       <div id="gallery" class="gallery" aria-live="polite"><p class="loading">Loading photos…</p></div>
     </section>
 
-    <section id="about" class="about">
-      <h2 class="about-label">About</h2>
-      <p class="about-text">Photographer based in Charlottesville, VA.</p>
-      <a class="about-email" href="mailto:GraysonJLindsey@icloud.com">GraysonJLindsey@icloud.com</a>
+    <section id="about" class="section">
+      <div class="section-head">
+        <h2>About</h2>
+      </div>
+      <div class="about">
+        <p class="about-text">Photographer based in Charlottesville, VA.</p>
+        <a class="about-email" href="mailto:GraysonJLindsey@icloud.com">GraysonJLindsey@icloud.com</a>
+      </div>
     </section>
   </main>
 
@@ -48,10 +59,16 @@
 
   <dialog class="viewer" aria-label="Photo viewer">
     <div class="viewer-stage"><img class="viewer-image" src="" alt=""></div>
-    <p class="viewer-count" aria-live="polite"></p>
-    <button class="viewer-button viewer-prev" type="button" aria-label="Previous photo">←</button>
-    <button class="viewer-button viewer-next" type="button" aria-label="Next photo">→</button>
-    <button class="viewer-button viewer-close" type="button" aria-label="Close photo">×</button>
+    <p class="viewer-caption"><span class="viewer-alt"></span><span class="viewer-count" aria-live="polite"></span></p>
+    <button class="viewer-button viewer-prev" type="button" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="viewer-button viewer-next" type="button" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <button class="viewer-button viewer-close" type="button" aria-label="Close photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
   </dialog>
 </body>
 </html>
