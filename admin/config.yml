@@ -3,38 +3,42 @@ backend:
   repo: petelarper/portfolio
   branch: main
   auth_methods: [token]
-media_folder: images/uploads
-public_folder: images/uploads
-collections:
-  - name: portfolio
-    label: Photo portfolio
-    files:
+# Uploaded photos are saved straight into the folder the gallery uses.
+media_folder: images/web
+public_folder: images/web
+media_libraries:
+  default:
+    config:
+      # Resize and compress photos in the browser before they are uploaded,
+      # and convert iPhone HEIC photos to a format every browser can show.
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2200
+          height: 2200
+singletons:
+  - name: photos
+    label: Photos
+    file: content/photos.json
+    format: json
+    editor:
+      preview: false
+    fields:
       - name: photos
-        label: Photo collection
-        file: content/photos.json
-        format: json
+        label: Photos
+        label_singular: Photo
+        widget: list
+        add_to_top: true
+        collapsed: auto
+        summary: '{{fields.alt}}'
+        thumbnail: image
         fields:
-          - name: photos
-            label: Photos
-            widget: list
-            summary: '{{fields.title}} · {{fields.year}}'
-            fields:
-              - name: image
-                label: Image
-                widget: image
-              - name: title
-                label: Title
-                widget: string
-                required: false
-              - name: year
-                label: Year
-                widget: string
-                required: false
-              - name: alt
-                label: Image description
-                widget: string
-                hint: A short description for visitors using screen readers.
-              - name: caption
-                label: Caption
-                widget: string
-                required: false
+          - name: image
+            label: Photo
+            widget: image
+            choose_url: false
+          - name: alt
+            label: Description
+            widget: string
+            hint: A few words about the photo, read aloud to visitors who use screen readers.

@@ -1,81 +1,48 @@
 {
   "photos": [
     {
-      "image": "images/web/IMG_4082.jpg",
-      "title": "",
-      "year": "",
-      "alt": "Firework",
-      "caption": ""
+      "image": "/images/web/IMG_4082.jpg",
+      "alt": "Firework"
     },
     {
-      "image": "images/web/IMG_5755.jpg",
-      "title": "",
-      "year": "",
-      "alt": "Mountain",
-      "caption": ""
+      "image": "/images/web/IMG_5755.jpg",
+      "alt": "Mountain"
     },
     {
-      "image": "images/web/IMG_3327.jpg",
-      "title": "",
-      "year": "",
-      "alt": "Ridge",
-      "caption": ""
+      "image": "/images/web/IMG_3327.jpg",
+      "alt": "Ridge"
     },
     {
-      "image": "images/web/IMG_4245.jpg",
-      "title": "",
-      "year": "",
-      "alt": "Parachuter",
-      "caption": ""
+      "image": "/images/web/IMG_4245.jpg",
+      "alt": "Parachuter"
     },
     {
-      "image": "images/web/IMG_3156.jpg",
-      "title": "",
-      "year": "",
-      "alt": "Hummingbirds",
-      "caption": ""
+      "image": "/images/web/IMG_3156.jpg",
+      "alt": "Hummingbirds"
     },
     {
-      "image": "images/web/IMG_4514.jpg",
-      "title": "",
-      "year": "",
-      "alt": "Capitol",
-      "caption": ""
+      "image": "/images/web/IMG_4514.jpg",
+      "alt": "Capitol"
     },
     {
-      "image": "images/web/IMG_4214.jpg",
-      "title": "",
-      "year": "",
-      "alt": "Bees",
-      "caption": ""
+      "image": "/images/web/IMG_4214.jpg",
+      "alt": "Bees"
     },
     {
-      "image": "images/web/IMG_2755.jpg",
-      "title": "",
-      "year": "",
-      "alt": "Boot",
-      "caption": ""
+      "image": "/images/web/IMG_2755.jpg",
+      "alt": "Boot"
     },
     {
-      "image": "images/web/IMG_2968.jpg",
-      "title": "",
-      "year": "",
-      "alt": "Valley",
-      "caption": ""
+      "image": "/images/web/IMG_2968.jpg",
+      "alt": "Valley"
     },
     {
-      "image": "images/web/IMG_2455.jpg",
-      "title": "",
-      "year": "",
-      "alt": "Mountains",
-      "caption": ""
+      "image": "/images/web/IMG_2455.jpg",
+      "alt": "Mountains"
     },
     {
-      "image": "images/web/IMG_2462.jpg",
-      "title": "",
-      "year": "",
-      "alt": "Garden of the Gods",
-      "caption": ""
+      "image": "/images/web/IMG_2462.jpg",
+      "alt": "Garden of the Gods"
     }
   ]
 }
