@@ -4,10 +4,11 @@ const header = document.querySelector('.site-header');
 const viewer = document.querySelector('.viewer');
 const viewerImage = viewer.querySelector('.viewer-image');
 const viewerCount = viewer.querySelector('.viewer-count');
+const viewerAlt = viewer.querySelector('.viewer-alt');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const scriptUrl = document.querySelector('script[src$="script.js"]').src;
 const siteRoot = new URL('./', scriptUrl);
-const ROW = 4; // must match grid-auto-rows in style.css
+const ROW = 1; // must match grid-auto-rows in style.css
 let photos = [];
 let current = 0;
 
@@ -76,6 +77,7 @@ function render() {
     showMessage('No photos yet.');
     return;
   }
+  document.querySelector('#photo-count').textContent = `${photos.length} ${photos.length === 1 ? 'photograph' : 'photographs'}`;
   const [first, ...rest] = photos.map(createPhoto);
   featured.replaceChildren(first);
   gallery.replaceChildren(...rest);
@@ -104,6 +106,7 @@ function showCurrent(direction = 0) {
   const photo = photos[current];
   viewerImage.src = resolvePhotoPath(photo.image);
   viewerImage.alt = photo.alt || 'Portfolio photograph';
+  viewerAlt.textContent = photo.alt || '';
   viewerCount.textContent = `${current + 1} / ${photos.length}`;
   if (direction && !reduceMotion.matches) {
     viewerImage.animate(
@@ -171,13 +174,9 @@ viewer.addEventListener('pointerup', (event) => {
   if (swiped) step(distance < 0 ? 1 : -1);
 });
 
-// Header: tint once scrolled, hide while scrolling down, return on scroll up.
-let lastScroll = scrollY;
-addEventListener('scroll', () => {
-  const y = scrollY;
-  header.classList.toggle('is-scrolled', y > 24);
-  header.classList.toggle('is-hidden', y > lastScroll && y > 200);
-  lastScroll = y;
-}, { passive: true });
+// Header: add a backdrop once the page has scrolled.
+const updateHeader = () => header.classList.toggle('is-scrolled', scrollY > 24);
+addEventListener('scroll', updateHeader, { passive: true });
+updateHeader();
 
 document.querySelector('#year').textContent = new Date().getFullYear();
