@@ -19,6 +19,12 @@ function resolvePhotoPath(path) {
   return new URL(String(path).replace(/^\/+/, ''), siteRoot).href;
 }
 
+// The gallery grid uses small copies made by .github/workflows/thumbnails.yml.
+function thumbnailPath(path) {
+  const match = String(path).match(/^\/*images\/web\/([^/]+)\.[a-z]+$/i);
+  return match ? resolvePhotoPath(`images/thumb/${match[1]}.webp`) : null;
+}
+
 function showMessage(text) {
   const message = document.createElement('p');
   message.className = 'empty';
@@ -51,21 +57,29 @@ function createPhoto(photo, index) {
   button.type = 'button';
   button.setAttribute('aria-label', `View ${photo.alt || 'photo'}`);
   const image = document.createElement('img');
-  image.src = resolvePhotoPath(photo.image);
+  const full = resolvePhotoPath(photo.image);
+  const thumbnail = index > 0 ? thumbnailPath(photo.image) : null;
+  image.src = thumbnail || full;
   image.alt = photo.alt || 'Portfolio photograph';
   image.loading = index === 0 ? 'eager' : 'lazy';
   image.decoding = 'async';
   image.addEventListener('load', () => {
+    photo.loadedSrc = image.currentSrc;
     figure.classList.add('is-loaded');
     if (figure.parentElement === gallery) sizeItem(figure);
   }, { once: true });
   image.addEventListener('error', () => {
+    // A photo added moments ago may not have a thumbnail yet: use the full size.
+    if (image.src !== full) {
+      image.src = full;
+      return;
+    }
     figure.classList.add('is-loaded');
     button.replaceChildren(Object.assign(document.createElement('span'), {
       className: 'image-missing',
       textContent: 'Photo unavailable',
     }));
-  }, { once: true });
+  });
   button.append(image);
   button.addEventListener('click', () => openViewer(index, image));
   figure.append(button);
@@ -104,7 +118,14 @@ fetch('content/photos.json')
 // Viewer
 function showCurrent(direction = 0) {
   const photo = photos[current];
-  viewerImage.src = resolvePhotoPath(photo.image);
+  const full = resolvePhotoPath(photo.image);
+  // Show the copy already on screen straight away, then swap in the full size.
+  viewerImage.src = photo.loadedSrc || full;
+  if (viewerImage.src !== full) {
+    const preload = new Image();
+    preload.onload = () => { if (photos[current] === photo) viewerImage.src = full; };
+    preload.src = full;
+  }
   viewerImage.alt = photo.alt || 'Portfolio photograph';
   viewerAlt.textContent = photo.alt || '';
   viewerCount.textContent = `${current + 1} / ${photos.length}`;
